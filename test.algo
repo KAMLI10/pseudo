@@ -1,0 +1,47 @@
+ALGORITHM SentenceAnalysis
+VAR
+    length,nbrword,nbrvowel,i:INTEGER
+    ch, pch:CHAR
+    vowel: STRING := "aeiouAEIOU";
+BEGIN
+    length=0
+    nbrword=0
+    nbrvowel=0
+    pch=' '
+    
+    WRITE("Enter a sentence ending with '.': ")
+    READ(ch)
+
+    WHILE ch != '.' DO
+        length= length + 1
+        
+        // the vowels
+        FOR i FROM 1 TO 10 DO
+           IF ch = vowel[i] THEN
+                nbrvowel ← nbrvowel + 1
+            END_IF
+        END_FOR
+       
+        
+        // world
+        IF ch = ' ' AND pch != ' ' THEN
+            nbrword ← nbrword + 1
+        END_IF
+        
+        pch= ch
+        READ(ch)
+    END_WHILE
+
+    length ← length + 1
+
+    // Count the last word if sentence is not empty and doesn't end with space
+    IF length > 1 AND pch != ' ' THEN
+        nbrword= nbrword + 1
+    END_IF
+    
+
+    WRITE( "Length: " , length)
+    WRITE ("Words: " , nbrword)
+    WRITE ("Vowels: " , nbrvowel)
+END
+
